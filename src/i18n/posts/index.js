@@ -7,8 +7,9 @@ import mMode from './mMode';
 import grandHotelTaipei from './grandHotelTaipei';
 import housedRedesign from './housedRedesign';
 import policyTimeMachine from './policyTimeMachine';
+import graveyardShift from './graveyardShift';
 
-const sources = { hermes, hiro, mMode, grandHotelTaipei, housedRedesign, policyTimeMachine };
+const sources = { hermes, hiro, mMode, grandHotelTaipei, housedRedesign, policyTimeMachine, graveyardShift };
 
 const LANGS = ['en', 'zh-Hans', 'zh-Hant', 'ja'];
 

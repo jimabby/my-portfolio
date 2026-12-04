@@ -44,6 +44,16 @@ export const localizedPath = (lang, path = '/') => {
 // 4.4 MB, under a <head> that declared it 1200x630.
 export const BLOG_POSTS = [
   {
+    path: '/blog/graveyard-shift',
+    title: 'Graveyard Shift - A Graveyard for Job Rejections, Built with Kiro',
+    description:
+      "Every rejected job application becomes a tombstone, and an AI coroner performs its autopsy: what killed it, and three steps so the next one doesn't die the same way. Built with Kiro for the Kiroween 2026 hackathon.",
+    image: '/og/graveyard-shift.jpg',
+    published: '2026-12-04',
+    source: 'src/assets/graveyard-shift/graveyard-shift-graveyard.webp',
+    category: 'Project',
+  },
+  {
     path: '/blog/policy-time-machine',
     title: "Policy Time Machine - Try Tomorrow's Rules on Yesterday's Decisions",
     description:

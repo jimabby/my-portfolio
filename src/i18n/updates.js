@@ -9,6 +9,17 @@
 
 export const UPDATES = [
   {
+    id: '2026-12-04-graveyard-shift',
+    date: '2026-12-04',
+    tag: 'blog',
+    title: {
+      en: 'New post: Graveyard Shift — a graveyard for job rejections with an AI coroner, built with Kiro for Kiroween 2026.',
+      'zh-Hans': '新文章：Graveyard Shift——为求职被拒建一座墓园，由 AI 验尸官验尸，用 Kiro 为 Kiroween 2026 打造。',
+      'zh-Hant': '新文章：Graveyard Shift——為求職被拒建一座墓園，由 AI 驗屍官驗屍，用 Kiro 為 Kiroween 2026 打造。',
+      ja: '新記事：Graveyard Shift — 不採用になった応募のための墓地と AI の検視官。Kiroween 2026 のために Kiro で作りました。',
+    },
+  },
+  {
     id: '2026-10-27-housed-sales-system',
     date: '2026-10-27',
     tag: 'project',

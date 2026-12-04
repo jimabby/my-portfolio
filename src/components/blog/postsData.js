@@ -4,8 +4,23 @@ import grandHotelTaipeiThumb from '../../assets/taipei-taoyuan/taipei-taoyuan-9.
 import hiroThumb from '../../assets/hiro/hiro.webp';
 import housedRedesignThumb from '../../assets/housed-redesign/housed-redesign-home.webp';
 import policyTimeMachineThumb from '../../assets/policy-time-machine/ptm-video-poster.webp';
+import graveyardShiftThumb from '../../assets/graveyard-shift/graveyard-shift-graveyard.webp';
 
 export const posts = [
+  {
+    id: 7,
+    slug: 'graveyard-shift',
+    isoDate: '2026-12-04',
+    key: 'graveyardShift',
+    title: 'Graveyard Shift — A Graveyard for Job Rejections, Built with Kiro',
+    category: 'Project',
+    date: 'Dec 2026',
+    readTime: '6 min read',
+    tags: ['AI', 'Kiro', 'Project'],
+    thumbnail: graveyardShiftThumb,
+    excerpt:
+      'Every rejected job application becomes a tombstone, and an AI coroner performs its autopsy: what killed it, and three steps so the next one doesn’t die the same way. Built with Kiro for the Kiroween 2026 hackathon.',
+  },
   {
     id: 6,
     slug: 'policy-time-machine',

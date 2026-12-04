@@ -34,6 +34,7 @@ const Hiro = lazy(() => import('./components/blog/Hiro'));
 const GrandHotelTaipei = lazy(() => import('./components/blog/GrandHotelTaipei'));
 const HousedRedesign = lazy(() => import('./components/blog/HousedRedesign'));
 const PolicyTimeMachine = lazy(() => import('./components/blog/PolicyTimeMachine'));
+const GraveyardShift = lazy(() => import('./components/blog/GraveyardShift'));
 const Assistant = lazy(() => import('./components/assistant/Assistant'));
 const Testimonials = lazy(() => import('./components/Testimonials/Testimonials'));
 const CaseStudy = lazy(() => import('./components/portfolio/CaseStudy'));
@@ -189,6 +190,7 @@ const localePages = () => (
     <Route path="blog/grand-hotel-taipei" element={<GrandHotelTaipei />} />
     <Route path="blog/housed-redesign" element={<HousedRedesign />} />
     <Route path="blog/policy-time-machine" element={<PolicyTimeMachine />} />
+    <Route path="blog/graveyard-shift" element={<GraveyardShift />} />
     <Route path="resume" element={<Resume />} />
     {/* The index has to be declared before the :slug route so "/work" is not
         read as a case study whose slug is empty. */}
