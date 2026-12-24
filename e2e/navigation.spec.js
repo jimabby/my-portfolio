@@ -19,6 +19,59 @@ test('the blog index leads with an h1', async ({ page }) => {
   // Every standalone route has exactly one top-level heading; /blog led with
   // an h2 and had no h1 at all.
   await expect(page.locator('main h1')).toHaveCount(1);
+  await expect(page.locator('article h2').filter({ hasText: 'Ritz-Carlton' })).toHaveCount(1);
+  await expect(page.getByRole('link', { name: /Ritz-Carlton/ })).toHaveAttribute(
+    'href', '/blog/ritz-carlton-nanjing'
+  );
+});
+
+test('client navigation replaces the initial page metadata and manifest', async ({ page }) => {
+  await page.goto('/blog');
+  await page.getByRole('link', { name: /Ritz-Carlton/ }).click();
+  await page.locator('.lang-switcher__toggle').click();
+  await page.getByRole('option', { name: '简体中文' }).click();
+  await expect(page.locator('html')).toHaveAttribute('lang', 'zh-Hans');
+  const url = 'https://jimkong-portfolio.vercel.app/zh-Hans/blog/ritz-carlton-nanjing';
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', url);
+  await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', url);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /南京/);
+  await expect(page.locator('head title')).toHaveCount(1);
+  await expect(page).toHaveTitle(/南京/);
+  await expect(page.locator('link[hreflang]')).toHaveCount(5);
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', '/manifest.zh-Hans.json');
+  await expect(page.locator('link[type="application/rss+xml"]')).toHaveCount(1);
+});
+
+test('article anchors clear the header on first load, clicks and language changes', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const checkHeading = async (id) => {
+    await expect.poll(() => page.locator(`#${id} h2`).evaluate((heading) => {
+      const { top, bottom } = heading.getBoundingClientRect();
+      return top >= document.querySelector('.header').getBoundingClientRect().bottom &&
+        bottom <= window.innerHeight;
+    })).toBe(true);
+  };
+  await page.goto('/blog/ritz-carlton-nanjing#lake');
+  await checkHeading('lake');
+  await expect(page.locator('main figure img')).toHaveCount(29);
+  await page.locator('.blog__toc a[href="#hotel"]').click();
+  await checkHeading('hotel');
+  await page.locator('.lang-switcher__toggle').click();
+  await page.getByRole('option', { name: '日本語' }).click();
+  await expect(page).toHaveURL(/\/ja\/blog\/ritz-carlton-nanjing#hotel$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'ja');
+  await checkHeading('hotel');
+});
+
+test('a stored preference does not load the wrong dictionary on a shared English URL', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('lang', 'ja'));
+  const japanese = [];
+  page.on('request', (request) => {
+    if (/\/assets\/ja-[^/]+\.js$/.test(request.url())) japanese.push(request.url());
+  });
+  await page.goto('/blog');
+  await expect(page.locator('main h1')).toHaveText('Blog');
+  expect(japanese).toEqual([]);
 });
 
 test('the language switcher moves between translations without losing the page', async ({
@@ -54,6 +107,9 @@ test('the 404 shell Vercel serves asks not to be indexed, exactly once', async (
   const robots = page.locator('meta[name="robots"]');
   await expect(robots).toHaveCount(1);
   await expect(robots).toHaveAttribute('content', /noindex/);
+  await page.locator('.notfound__actions a[href="/blog"]').click();
+  await expect(page.locator('main h1')).toHaveText('Blog');
+  await expect(robots).toHaveAttribute('content', 'index, follow');
 });
 
 test('an indexable page carries exactly one robots tag too', async ({ page }) => {

@@ -1,10 +1,7 @@
-import { Helmet } from 'react-helmet-async';
+import Seo, { AUTHOR, SITE_URL } from '../seo/Seo';
 import { useLanguage } from '../../i18n/LanguageContext';
-import { HREFLANG, LOCALE_CODES, OG_LOCALE, localizedPath } from '../../i18n/routes';
+import { HREFLANG, localizedPath } from '../../i18n/routes';
 import { posts } from './postsData';
-
-const SITE_URL = 'https://jimkong-portfolio.vercel.app';
-const AUTHOR = 'Jim Kong';
 
 const BlogSEO = ({ title, description, ogImage, slug }) => {
   const { lang } = useLanguage();
@@ -30,49 +27,16 @@ const BlogSEO = ({ title, description, ogImage, slug }) => {
   };
 
   return (
-    <Helmet>
-      <html lang={lang} />
-      <title>{title}</title>
-      <meta name="description" content={description} />
-      <link rel="canonical" href={url} />
-
-      {LOCALE_CODES.map((code) => (
-        <link
-          key={code}
-          rel="alternate"
-          hrefLang={HREFLANG[code]}
-          href={`${SITE_URL}${localizedPath(code, path)}`}
-        />
-      ))}
-      <link rel="alternate" hrefLang="x-default" href={`${SITE_URL}${localizedPath('en', path)}`} />
-
-      {/* Open Graph — LinkedIn, Facebook */}
-      <meta property="og:type"        content="article" />
-      <meta property="article:author" content={AUTHOR} />
-      {datePublished && (
-        <meta property="article:published_time" content={`${datePublished}T00:00:00Z`} />
-      )}
-      <meta property="og:url"         content={url} />
-      <meta property="og:title"       content={title} />
-      <meta property="og:description" content={description} />
-      <meta property="og:image"       content={imageUrl} />
-      <meta property="og:image:type"  content="image/jpeg" />
-      <meta property="og:image:width"  content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:locale"      content={OG_LOCALE[lang]} />
-      {LOCALE_CODES.filter((code) => code !== lang).map((code) => (
-        <meta key={code} property="og:locale:alternate" content={OG_LOCALE[code]} />
-      ))}
-
-      {/* Twitter Card */}
-      <meta name="twitter:card"        content="summary_large_image" />
-      <meta name="twitter:url"         content={url} />
-      <meta name="twitter:title"       content={title} />
-      <meta name="twitter:description" content={description} />
-      <meta name="twitter:image"       content={imageUrl} />
-
+    <Seo
+      title={title}
+      description={description}
+      path={path}
+      image={imageUrl}
+      type="article"
+      publishedTime={datePublished && `${datePublished}T00:00:00Z`}
+    >
       <script type="application/ld+json">{JSON.stringify(structuredData)}</script>
-    </Helmet>
+    </Seo>
   );
 };
 

@@ -92,7 +92,7 @@ worker actually reference files that exist. First run needs
 `npm run e2e:install` to fetch Chromium.
 
 CI (`.github/workflows/ci.yml`) runs lint, the unit suite, and the smoke tests
-on every push and pull request.
+on pushes to `master` and on pull requests.
 
 ## Languages and URLs
 

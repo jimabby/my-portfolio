@@ -9,19 +9,7 @@
          offline page uses the same palette and type as the rest of the site
          rather than looking like a browser error. -->
     <link rel="stylesheet" href="__ENTRY_CSS__" />
-    <script>
-      (function () {
-        try {
-          var t = localStorage.getItem('theme');
-          if (t !== 'light' && t !== 'dark')
-            t =
-              window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
-                ? 'dark'
-                : 'light';
-          document.documentElement.setAttribute('data-theme', t);
-        } catch (e) {}
-      })();
-    </script>
+    <script defer src="/offline.js"></script>
     <style>
       .offline {
         min-height: 100vh;
@@ -56,7 +44,7 @@
         This page hasn't been visited before, so there's no saved copy to show. Pages you have
         already opened will still work.
       </p>
-      <button type="button" class="button" onclick="window.location.reload()">Try again</button>
+      <button type="button" class="button" id="retry">Try again</button>
     </main>
   </body>
 </html>

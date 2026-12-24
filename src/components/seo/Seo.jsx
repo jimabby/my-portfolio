@@ -1,10 +1,23 @@
+import { useLayoutEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '../../i18n/LanguageContext';
+import { manifestPath } from '../../i18n/manifest.mjs';
 import { HREFLANG, LOCALE_CODES, OG_LOCALE, localizedPath } from '../../i18n/routes';
 
 export const SITE_URL = 'https://jimkong-portfolio.vercel.app';
 export const AUTHOR = 'Jim Kong';
 const DEFAULT_IMAGE = '/og/site.jpg';
+
+// React 19 adds its own head elements when the app mounts. Capture just the
+// build's route-specific tags before that happens, leaving RSS, JSON-LD,
+// theme and icons alone. Keep them until the first route is ready.
+const staticTags = typeof document === 'undefined' ? [] : Array.from(
+  document.head.querySelectorAll(
+    'title, meta[name="description"], meta[name="robots"], link[rel="canonical"], ' +
+    'link[hreflang], link[rel="manifest"], meta[property^="og:"], ' +
+    'meta[property^="article:"], meta[name^="twitter:"]'
+  )
+);
 
 // Open Graph requires an absolute URL; callers pass a site-relative path.
 const absolute = (image) => (/^https?:\/\//.test(image) ? image : `${SITE_URL}${image}`);
@@ -31,23 +44,18 @@ const Seo = ({
   const url = `${SITE_URL}${localizedPath(lang, path)}`;
   const imageUrl = absolute(image);
 
+  useLayoutEffect(() => {
+    for (const tag of staticTags.splice(0)) tag.remove();
+  }, []);
+
   return (
     <Helmet>
       <html lang={lang} />
       <title>{title}</title>
       <meta name="description" content={description} />
       <link rel="canonical" href={url} />
-      {/* No robots tag here, deliberately.
-          Under React 19, Helmet hands <meta> to React's own head hoisting,
-          which appends rather than replacing — so a tag emitted here landed
-          NEXT TO the static one in index.html, leaving a 404 page declaring
-          both "index, follow" and "noindex, follow" at once.
-          The static tag is already correct on every route without help:
-          scripts/generate-route-html.mjs writes "noindex, follow" into
-          dist/404.html, which is what Vercel serves for an unmatched path.
-          `noindex` is still honoured below, where it suppresses the hreflang
-          alternates that would otherwise advertise a page we do not want
-          indexed. */}
+      <link rel="manifest" href={manifestPath(lang)} />
+      <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
 
       {/* Alternates are pointless on a page we are asking not to be indexed. */}
       {!noindex &&
@@ -91,6 +99,7 @@ const Seo = ({
       )}
 
       <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:url" content={url} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={imageUrl} />

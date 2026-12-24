@@ -38,7 +38,7 @@ const LanguageSwitcher = () => {
     const { path } = splitLocalePath(location.pathname);
     navigate(
       { pathname: localizedPath(code, path), hash: location.hash, search: location.search },
-      { replace: true }
+      { replace: true, state: location.state }
     );
   };
 

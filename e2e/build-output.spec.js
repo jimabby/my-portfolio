@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import nanjing from '../src/i18n/posts/ritzCarltonNanjing.mjs';
 
 // What the build scripts emitted, checked over HTTP rather than by reading
 // dist/. If a route's file is missing or served under the wrong name, this
@@ -36,6 +37,17 @@ test.describe('prerendered head', () => {
     expect(html).toContain('<meta property="og:type" content="article" />');
     expect(html).toContain('article:published_time');
     expect(html).toContain('/og/hermes.jpg');
+  });
+
+  test('the Nanjing article ships localized link previews in every language', async ({ request }) => {
+    for (const lang of LOCALES) {
+      const response = await request.get(`${prefix(lang)}/blog/ritz-carlton-nanjing`);
+      expect(response.ok()).toBe(true);
+      const html = await response.text();
+      expect(html).toContain(`<title>${nanjing[lang].title}</title>`);
+      expect(html).toContain(`property="og:description" content="${nanjing[lang].excerpt}"`);
+      expect(html).toContain('/og/ritz-carlton-nanjing.jpg');
+    }
   });
 
   test('an indexable page says so exactly once', async ({ request }) => {
@@ -151,7 +163,7 @@ test.describe('generated files', () => {
   // five blog cards were never resized at all — one was the 8256x5504 camera
   // original, under a <head> that declared it 1200x630.
   test('every Open Graph card is a real 1200x630 JPEG', async ({ request }) => {
-    const pages = ['/', '/blog/grand-hotel-taipei', '/blog/hermes', '/work/pockyt'];
+    const pages = ['/', '/blog/ritz-carlton-nanjing', '/blog/grand-hotel-taipei', '/blog/hermes', '/work/pockyt'];
 
     for (const page of pages) {
       const html = await (await request.get(page)).text();

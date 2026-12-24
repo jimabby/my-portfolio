@@ -31,6 +31,7 @@ const Blog = lazy(() => import('./components/blog/Blog'));
 const MMode = lazy(() => import('./components/blog/MMode'));
 const Hermes = lazy(() => import('./components/blog/Hermes'));
 const Hiro = lazy(() => import('./components/blog/Hiro'));
+const RitzCarltonNanjing = lazy(() => import('./components/blog/RitzCarltonNanjing'));
 const GrandHotelTaipei = lazy(() => import('./components/blog/GrandHotelTaipei'));
 const HousedRedesign = lazy(() => import('./components/blog/HousedRedesign'));
 const PolicyTimeMachine = lazy(() => import('./components/blog/PolicyTimeMachine'));
@@ -89,24 +90,8 @@ function useSectionReveal() {
 }
 
 function PortfolioPage() {
-  const location = useLocation();
   const { t } = useLanguage();
   useSectionReveal();
-
-  useEffect(() => {
-    const hash = location.hash; // e.g. "#about"
-    if (!hash) {
-      window.scrollTo({ top: 0, behavior: 'auto' });
-      return;
-    }
-    // Wait one frame so the DOM is laid out before scrolling.
-    const frameId = requestAnimationFrame(() => {
-      const el = document.getElementById(hash.slice(1));
-      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
-      if (el) el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-    });
-    return () => cancelAnimationFrame(frameId);
-  }, [location.hash, location.pathname]);
 
   return (
     <>
@@ -121,7 +106,7 @@ function PortfolioPage() {
         <Services />
         <Qualification />
         <Portfolio />
-        <Suspense fallback={<div style={{ minHeight: '420px' }} />}>
+        <Suspense fallback={<div id="testimonial" className="section" style={{ minHeight: '420px' }} />}>
           <Testimonials />
         </Suspense>
         <Contact />
@@ -136,11 +121,25 @@ function PortfolioPage() {
 }
 
 function RouteScrollManager() {
-  const { pathname } = useLocation();
+  const { pathname, hash, key } = useLocation();
+  const { lang } = useLanguage();
+  // Revisit the same anchor on a repeated click or after translated text
+  // changes the layout. Editing a search filter should leave the scroll alone.
+  const anchorKey = hash && key;
+  const anchorLang = hash && lang;
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, [pathname]);
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
+    const frame = requestAnimationFrame(() => {
+      const target = document.getElementById(hash.slice(1));
+      const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches;
+      target?.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pathname, hash, anchorKey, anchorLang]);
 
   return null;
 }
@@ -154,7 +153,7 @@ function RouteScrollManager() {
 // forward to that translation once. `replace` keeps it out of history, and it
 // cannot loop because the destination is a prefixed path.
 function LocaleRoute() {
-  const { pathname, search, hash } = useLocation();
+  const { pathname, search, hash, state } = useLocation();
   const navigate = useNavigate();
   const { lang, setLang, hasStoredPreference } = useLanguage();
   const urlLang = splitLocalePath(pathname).lang;
@@ -168,7 +167,7 @@ function LocaleRoute() {
     const preferred = detectBrowserLang();
     if (preferred === DEFAULT_LANG) return;
     const { path } = splitLocalePath(pathname);
-    navigate({ pathname: localizedPath(preferred, path), search, hash }, { replace: true });
+    navigate({ pathname: localizedPath(preferred, path), search, hash }, { replace: true, state });
     // Runs only on the first render at an unprefixed URL.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -187,6 +186,7 @@ const localePages = () => (
     <Route path="blog/m-mode" element={<MMode />} />
     <Route path="blog/hermes" element={<Hermes />} />
     <Route path="blog/hiro" element={<Hiro />} />
+    <Route path="blog/ritz-carlton-nanjing" element={<RitzCarltonNanjing />} />
     <Route path="blog/grand-hotel-taipei" element={<GrandHotelTaipei />} />
     <Route path="blog/housed-redesign" element={<HousedRedesign />} />
     <Route path="blog/policy-time-machine" element={<PolicyTimeMachine />} />
@@ -209,9 +209,10 @@ export function AppRoutes() {
     <>
       <div id="top"></div>
       <a href="#main-content" className="skip-link">{t('nav.skipToContent')}</a>
-      <RouteScrollManager />
       <ProjectAnalytics />
       <Suspense fallback={null}>
+        {/* Wait for lazy routes to mount their anchor targets before scrolling. */}
+        <RouteScrollManager />
         <Routes>
           <Route path="/">{localePages()}</Route>
           {PREFIXED_LOCALES.map((locale) => (

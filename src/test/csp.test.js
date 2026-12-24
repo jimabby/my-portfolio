@@ -77,4 +77,12 @@ describe('content security policy', () => {
   it('allows the service worker it registers', () => {
     expect(csp).toContain("worker-src 'self'");
   });
+
+  it('lets the offline page set its theme and handle retry without inline script', () => {
+    const offline = readFileSync('public/offline.html', 'utf8');
+    expect(inlineScripts(offline)).toHaveLength(0);
+    expect(offline).not.toMatch(/\sonclick\s*=/i);
+    expect(offline).toContain('src="/offline.js"');
+    expect(csp).toContain("script-src 'self'");
+  });
 });

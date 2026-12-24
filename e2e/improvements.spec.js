@@ -40,6 +40,19 @@ for (const [query, target, back] of [
   });
 }
 
+test('switching languages on a project preserves the filtered return link', async ({ page }) => {
+  await page.goto('/work?q=oncora');
+  await page.locator('.workindex__link').first().click();
+  await expect(page).toHaveURL(/\/work\/oncora$/);
+  await page.locator('.lang-switcher__toggle').click();
+  await page.getByRole('option', { name: '日本語' }).click();
+  const back = page.locator('.casestudy__back').first();
+  await expect(back).toHaveAttribute('href', '/ja/work?q=oncora');
+  await back.click();
+  await expect(page).toHaveURL(/\/ja\/work\?q=oncora$/);
+  await expect(page.locator('.workindex__item')).toHaveCount(1);
+});
+
 test('comparison is operable with the keyboard and offers both endpoints', async ({ page }) => {
   await page.goto('/work/simba-health-redesign');
   const slider = page.getByRole('slider', { name: 'Reveal the new design' });

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { beforeEach, describe, it, expect, vi } from 'vitest';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router';
 import { HelmetProvider } from 'react-helmet-async';
@@ -6,6 +6,11 @@ import { AppRoutes } from '../App';
 import { LanguageProvider } from '../i18n/LanguageContext';
 import { projectsData } from '../components/portfolio/Data';
 import { posts } from '../components/blog/postsData';
+
+beforeEach(() => {
+  // jsdom lacks window scrolling. Playwright checks the actual positions.
+  window.scrollTo = vi.fn();
+});
 
 const renderAt = (path) =>
   render(

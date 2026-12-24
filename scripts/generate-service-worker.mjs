@@ -12,14 +12,12 @@
 //   - never a prerendered route's HTML beyond the shell, because those carry
 //     per-route <head> metadata that must stay fresh for crawlers
 
+import { createHash } from 'node:crypto';
 import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const DIST_DIR = join(process.cwd(), 'dist');
 
-// Cache name is derived from the build's own asset hashes, so a deploy that
-// changes nothing keeps the old cache and a deploy that changes anything
-// invalidates it wholesale. No hand-bumped version number to forget.
 const assets = await readdir(join(DIST_DIR, 'assets'));
 
 // The entry chunk and the entry stylesheet — everything the shell needs to
@@ -32,9 +30,13 @@ if (!entryJs || !entryCss) {
   throw new Error('Service worker: could not find the entry chunk in dist/assets');
 }
 
+// Use the clean URL so Vercel's .html redirect isn't cached as a navigation
+// response. A browser can reject redirected responses served by a worker.
+const OFFLINE_URL = '/offline';
 const PRECACHE = [
   '/',
-  '/offline.html',
+  OFFLINE_URL,
+  '/offline.js',
   '/manifest.json',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
@@ -42,13 +44,23 @@ const PRECACHE = [
   `/assets/${entryCss}`,
 ];
 
-const version = `${entryJs}-${entryCss}`;
+// The fallback files keep their names across builds. Changes to their
+// contents must invalidate the worker even when the app bundle is unchanged.
+const offline = await readFile(join(process.cwd(), 'public/offline.html'), 'utf8');
+const offlineScript = await readFile(join(DIST_DIR, 'offline.js'));
+const version = createHash('sha256')
+  .update(JSON.stringify(PRECACHE))
+  .update(offline)
+  .update(offlineScript)
+  .digest('hex')
+  .slice(0, 16);
 
 const sw = `// GENERATED FILE - written by scripts/generate-service-worker.mjs.
 // The cache name carries this build's asset hashes, so deploying new assets
 // retires the old cache and deploying identical ones keeps it warm.
 const CACHE = 'portfolio-${version}';
 const PRECACHE = ${JSON.stringify(PRECACHE, null, 2)};
+const match = (request) => caches.match(request, { cacheName: CACHE });
 
 self.addEventListener('install', (event) => {
   // Individually, not addAll: one 404 in the list must not fail the whole
@@ -65,7 +77,10 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(
+        keys.filter((key) => key.startsWith('portfolio-') && key !== CACHE)
+          .map((key) => caches.delete(key))
+      ))
       .then(() => self.clients.claim())
   );
 });
@@ -97,11 +112,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() =>
-          caches
-            .match(request)
-            .then((cached) => cached || caches.match('/offline.html'))
-        )
+        .catch(() => match(request).then((cached) => cached || match('${OFFLINE_URL}')))
     );
     return;
   }
@@ -112,7 +123,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.startsWith('/icons/');
 
   event.respondWith(
-    caches.match(request).then((cached) => {
+    match(request).then((cached) => {
       if (cached) return cached;
       return fetch(request).then((response) => {
         // Only store what is safe to store: same-origin, successful, and
@@ -130,8 +141,6 @@ self.addEventListener('fetch', (event) => {
 
 await writeFile(join(DIST_DIR, 'sw.js'), sw, 'utf8');
 
-// Read the built shell so the offline page inherits the real stylesheet name.
-const offline = await readFile(join(process.cwd(), 'public/offline.html'), 'utf8');
 await writeFile(
   join(DIST_DIR, 'offline.html'),
   offline.replace('__ENTRY_CSS__', `/assets/${entryCss}`),

@@ -60,7 +60,7 @@ describe('assistant links', () => {
   });
 
   it('hands the click handler the canonical path, not the localized one', () => {
-    const onNavigate = vi.fn();
+    const onNavigate = vi.fn((event) => event.preventDefault());
     render(<div>{renderMarkdown('See the [blog](/blog).', onNavigate, localizeFor('ja'))}</div>);
 
     screen.getByRole('link', { name: 'blog' }).click();

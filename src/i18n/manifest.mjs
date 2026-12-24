@@ -1,3 +1,8 @@
+// Keep the installed English app's original URL. The build and the language
+// switcher need the same paths on direct visits and client navigation.
+export const manifestPath = (lang) =>
+  lang === 'en' ? '/manifest.json' : `/manifest.${lang}.json`;
+
 // Web app manifest strings, one set per language.
 //
 // Deliberately NOT in translations.js: nothing in the running app reads these,

@@ -16,15 +16,12 @@
 //
 // Shared by the build (scripts/generate-route-html.mjs) and the Vite dev
 // middleware, so a localized manifest is not a dead link in dev.
-import { manifestStrings } from '../src/i18n/manifest.mjs';
+import { manifestPath, manifestStrings } from '../src/i18n/manifest.mjs';
 import { LOCALES, localizedPath } from './site-routes.mjs';
 
 const HREFLANG = { en: 'en', 'zh-Hans': 'zh-Hans', 'zh-Hant': 'zh-Hant', ja: 'ja' };
 
-// English keeps /manifest.json so an already-installed app and any external
-// reference to it keep resolving.
-export const manifestPath = (lang) =>
-  lang === 'en' ? '/manifest.json' : `/manifest.${lang}.json`;
+export { manifestPath };
 
 export const buildManifest = (lang) => {
   const strings = manifestStrings[lang] ?? manifestStrings.en;

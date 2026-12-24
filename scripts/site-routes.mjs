@@ -4,6 +4,8 @@
 // sitemap and RSS generators, so those can never drift out of sync with each
 // other the way the hand-maintained public/sitemap.xml did.
 
+import ritzCarltonNanjing from '../src/i18n/posts/ritzCarltonNanjing.mjs';
+
 export const SITE_URL = 'https://jimkong-portfolio.vercel.app';
 export const AUTHOR = 'Jim Kong';
 
@@ -43,6 +45,16 @@ export const localizedPath = (lang, path = '/') => {
 // hand-placed files nobody resized: one was the 8256x5504 camera original at
 // 4.4 MB, under a <head> that declared it 1200x630.
 export const BLOG_POSTS = [
+  {
+    path: '/blog/ritz-carlton-nanjing',
+    title: ritzCarltonNanjing.en.title,
+    description: ritzCarltonNanjing.en.excerpt,
+    translations: ritzCarltonNanjing,
+    image: '/og/ritz-carlton-nanjing.jpg',
+    published: '2026-12-24',
+    source: 'src/assets/nanjing/hotel.webp',
+    category: 'Travel',
+  },
   {
     path: '/blog/graveyard-shift',
     title: 'Graveyard Shift - A Graveyard for Job Rejections, Built with Kiro',
@@ -111,6 +123,12 @@ export const BLOG_POSTS = [
   },
 ];
 
+// Both indexes surface new writing. Keep unchanged case studies on their own dates.
+const indexUpdated = BLOG_POSTS.reduce(
+  (latest, post) => post.published > latest ? post.published : latest,
+  CONTENT_UPDATED
+);
+
 const CONTENT_ROUTES = [
   {
     path: '/',
@@ -121,7 +139,7 @@ const CONTENT_ROUTES = [
     type: 'website',
     priority: '1.0',
     changefreq: 'monthly',
-    updated: CONTENT_UPDATED,
+    updated: indexUpdated,
   },
   {
     path: '/blog',
@@ -131,7 +149,7 @@ const CONTENT_ROUTES = [
     type: 'website',
     priority: '0.8',
     changefreq: 'monthly',
-    updated: CONTENT_UPDATED,
+    updated: indexUpdated,
   },
   {
     path: '/work',

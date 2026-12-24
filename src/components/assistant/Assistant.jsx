@@ -266,6 +266,8 @@ export default function Assistant() {
   }
 
   function handleKeyDown(e) {
+    // Enter can confirm an IME candidate. Safari may clear isComposing first.
+    if (e.nativeEvent.isComposing || e.nativeEvent.keyCode === 229) return;
     if (e.key === 'Enter' && !e.shiftKey) {
       e.preventDefault();
       sendMessage(input);
@@ -309,7 +311,7 @@ export default function Assistant() {
     }).catch(() => {});
   }
 
-  const allMessages = isStreaming
+  const allMessages = isStreaming && streamText
     ? [...messages, { role: 'assistant', content: streamText, streaming: true }]
     : messages;
 

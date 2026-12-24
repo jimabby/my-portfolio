@@ -44,12 +44,8 @@ export const readStoredLang = () => {
 // Exported because main.jsx has to know it before it renders anything: the
 // dictionaries are separate chunks now, and the active one must be in hand or
 // the first paint is a page of raw key paths.
-export const resolveInitialLang = () => {
-  const fromUrl =
-    typeof window !== 'undefined' ? splitLocalePath(window.location.pathname).lang : DEFAULT_LANG;
-  if (fromUrl !== DEFAULT_LANG) return fromUrl;
-  return readStoredLang() ?? DEFAULT_LANG;
-};
+export const resolveInitialLang = () =>
+  typeof window === 'undefined' ? DEFAULT_LANG : splitLocalePath(window.location.pathname).lang;
 
 // Resolve a dot-separated path against a nested object.
 const resolve = (obj, path) => {

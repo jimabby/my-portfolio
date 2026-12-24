@@ -80,10 +80,9 @@ ${paragraphs}
 const replaceMeta = (html, route, lang) => {
   const url = `${SITE_URL}${localizedPath(lang, route.path)}`;
   const image = `${SITE_URL}${route.image}`;
-  const title = escapeAttribute(route.title);
-  // A case study can describe itself in the language of the page it is on;
-  // the hand-written routes only have their English copy to offer.
-  const localized = route.project ? projectSummaries[lang]?.[route.project.id] : undefined;
+  const translation = route.translations?.[lang];
+  const title = escapeAttribute(translation?.title ?? route.title);
+  const localized = route.project ? projectSummaries[lang]?.[route.project.id] : translation?.excerpt;
   const description = escapeAttribute(localized || route.description);
 
   // Alternates for every translation of this route, plus x-default.

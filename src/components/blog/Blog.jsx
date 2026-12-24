@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo } from 'react';
+import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 import Header from '../header/Header';
 import Footer from '../footer/Footer';
@@ -65,10 +65,6 @@ const Blog = () => {
   const isFiltered = activeCategory !== 'All' || activeTags.length > 0 || query !== '';
 
   const clearFilters = () => setSearchParams(new URLSearchParams(), { replace: true });
-
-  useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' });
-  }, []);
 
   const filtered = useMemo(() => {
     const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -188,7 +184,7 @@ const Blog = () => {
                 <span className="blog__card-readtime">{t(`posts.${post.key}.readTime`, post.readTime)}</span>
               </div>
 
-              <h3 className="blog__card-title">{t(`posts.${post.key}.title`, post.title)}</h3>
+              <h2 className="blog__card-title">{t(`posts.${post.key}.title`, post.title)}</h2>
 
               <p className="blog__card-excerpt">{t(`posts.${post.key}.excerpt`, post.excerpt)}</p>
 
@@ -207,7 +203,11 @@ const Blog = () => {
                     </button>
                   ))}
                 </div>
-                <LocaleLink to={`/blog/${post.slug}`} className="blog__card-link">
+                <LocaleLink
+                  to={`/blog/${post.slug}`}
+                  className="blog__card-link"
+                  aria-label={`${t('blog.readArticle')} — ${t(`posts.${post.key}.title`, post.title)}`}
+                >
                   {t('blog.readArticle')} <span className="blog__card-arrow">&rarr;</span>
                 </LocaleLink>
               </div>

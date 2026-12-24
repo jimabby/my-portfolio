@@ -9,6 +9,17 @@
 
 export const UPDATES = [
   {
+    id: '2026-12-24-ritz-carlton-nanjing',
+    date: '2026-12-24',
+    tag: 'blog',
+    title: {
+      en: 'New travel post: A Little Lion at The Ritz-Carlton, Nanjing',
+      'zh-Hans': '旅行新文：南京丽思卡尔顿，窗边的一只小狮子',
+      'zh-Hant': '旅行新文：南京麗思卡爾頓，窗邊的一隻小獅子',
+      ja: '新しい旅の記事：ザ・リッツ・カールトン南京の窓辺に小さなライオン',
+    },
+  },
+  {
     id: '2026-12-04-graveyard-shift',
     date: '2026-12-04',
     tag: 'blog',

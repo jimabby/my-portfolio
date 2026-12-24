@@ -5,8 +5,22 @@ import hiroThumb from '../../assets/hiro/hiro.webp';
 import housedRedesignThumb from '../../assets/housed-redesign/housed-redesign-home.webp';
 import policyTimeMachineThumb from '../../assets/policy-time-machine/ptm-video-poster.webp';
 import graveyardShiftThumb from '../../assets/graveyard-shift/graveyard-shift-graveyard.webp';
+import nanjingThumb from '../../assets/nanjing/hotel.webp';
 
 export const posts = [
+  {
+    id: 8,
+    slug: 'ritz-carlton-nanjing',
+    isoDate: '2026-12-24',
+    key: 'ritzCarltonNanjing',
+    title: 'A Little Lion at The Ritz-Carlton, Nanjing',
+    category: 'Travel',
+    date: 'Dec 2026',
+    readTime: '4 min read',
+    tags: ['Nanjing', 'Travel', 'Photography'],
+    thumbnail: nanjingThumb,
+    excerpt: 'December at The Ritz-Carlton, Nanjing, with a little lion by the window, an afternoon at Nanjing Museum, lights on the Qinhuai River and a walk through Linggu.',
+  },
   {
     id: 7,
     slug: 'graveyard-shift',
