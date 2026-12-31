@@ -19,7 +19,8 @@
 // an output already exists for that exact content, so repeat runs are cheap.
 
 import { createHash } from 'node:crypto';
-import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
+import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { availableParallelism } from 'node:os';
 import { basename, extname, join, relative } from 'node:path';
 import sharp from 'sharp';
 
@@ -60,36 +61,44 @@ async function collectImages(dir) {
   return found;
 }
 
-const exists = async (path) => {
+const isCached = async (path) => {
   try {
-    await stat(path);
-    return true;
-  } catch {
+    return (await stat(path)).size > 0;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
     return false;
   }
 };
 
 async function run() {
-  await mkdir(OUTPUT_DIR, { recursive: true });
-
   const sources = await collectImages(SOURCE_DIR);
-  const manifest = {};
+  // <Img> looks up bare filenames. Reject collisions before writing files,
+  // and reserve keys in traversal order so worker timing cannot reorder JSON.
+  const manifest = new Map();
+  for (const source of sources) {
+    const key = basename(source);
+    if (manifest.has(key)) {
+      throw new Error(`Duplicate image filename "${key}": ${manifest.get(key)} and ${source}`);
+    }
+    manifest.set(key, source);
+  }
+
+  await mkdir(OUTPUT_DIR, { recursive: true });
   const expected = new Set();
   let generated = 0;
   let reused = 0;
 
-  for (const source of sources) {
+  async function processImage(source) {
+    const key = basename(source);
     const bytes = await readFile(source);
     const { width, height } = await sharp(bytes).metadata();
 
     if (!width || !height) {
       console.warn(`Skipping ${relative(process.cwd(), source)}: no intrinsic size`);
-      continue;
+      manifest.delete(key);
+      return;
     }
 
-    // Keyed by bare filename. Filenames are unique across src/assets, and
-    // <Img> recovers this key from Vite's hashed output URL.
-    const key = basename(source);
     const stem = basename(source, extname(source));
     const variants = [];
 
@@ -108,16 +117,27 @@ async function run() {
 
       for (const { ext, encode } of FORMATS) {
         const variantName = `${stem}-${targetWidth}-${hash}.${ext}`;
+        if (expected.has(variantName)) continue;
         expected.add(variantName);
 
-        if (await exists(join(OUTPUT_DIR, variantName))) {
+        const output = join(OUTPUT_DIR, variantName);
+        if (await isCached(output)) {
           reused += 1;
           continue;
         }
 
-        await encode(
-          sharp(bytes).resize({ width: targetWidth, withoutEnlargement: true })
-        ).toFile(join(OUTPUT_DIR, variantName));
+        // Stage outside public/ so Vite cannot copy a partial file and a
+        // concurrent build cannot remove it while pruning stale variants.
+        const temp = join(process.cwd(), `.responsive-${process.pid}-${variantName}.tmp`);
+        try {
+          await encode(
+            sharp(bytes).resize({ width: targetWidth, withoutEnlargement: true })
+          ).toFile(temp);
+          await rename(temp, output);
+        } catch (error) {
+          await rm(temp, { force: true });
+          throw error;
+        }
         generated += 1;
       }
 
@@ -125,19 +145,27 @@ async function run() {
     }
 
     // Terse on purpose: this object ships to every visitor.
-    manifest[key] = { w: width, h: height, v: variants };
+    manifest.set(key, { w: width, h: height, v: variants });
   }
+
+  // Keep a bounded number of originals in memory. Workers pull from one
+  // iterator; each processes its own widths and formats sequentially.
+  const queue = sources.values();
+  const workers = Math.min(availableParallelism(), 4, sources.length);
+  await Promise.all(Array.from({ length: workers }, async () => {
+    for (const source of queue) await processImage(source);
+  }));
 
   // Drop variants left behind by images that were edited or deleted.
   let removed = 0;
   for (const name of await readdir(OUTPUT_DIR)) {
     if (!expected.has(name)) {
-      await rm(join(OUTPUT_DIR, name));
+      await rm(join(OUTPUT_DIR, name), { force: true });
       removed += 1;
     }
   }
 
-  const serialised = `${JSON.stringify(manifest)}\n`;
+  const serialised = `${JSON.stringify(Object.fromEntries(manifest))}\n`;
   const existing = await readFile(MANIFEST_PATH, 'utf8').catch(() => null);
   if (existing !== serialised) await writeFile(MANIFEST_PATH, serialised, 'utf8');
 

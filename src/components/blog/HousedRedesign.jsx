@@ -1,5 +1,6 @@
 import ProjectStory from '../portfolio/ProjectStory';
 import ProjectBack from '../portfolio/ProjectBack';
+import FragmentLink from '../FragmentLink';
 import Header from "../header/Header";
 import Footer from "../footer/Footer";
 import BlogProgressBar from "./BlogProgressBar";
@@ -33,21 +34,12 @@ import newJournal from "../../assets/housed-redesign/housed-redesign-journal.web
 import newArticle from "../../assets/housed-redesign/housed-redesign-article.webp";
 import Img from '../image/Img';
 
-const TITLE = 'Rebuilding Housed - From Brochure Site to Booking Platform';
-const DESCRIPTION =
-  'How the Housed website moved from a nine-page brochure to a club-by-club platform: auditing the old site, rebuilding the information architecture, and cutting over without losing the URLs.';
-
 const HousedRedesign = () => {
   const { t } = useLanguage();
 
   return (
     <>
-      <BlogSEO
-        title={TITLE}
-        description={DESCRIPTION}
-        ogImage="housed-redesign.jpg"
-        slug="housed-redesign"
-      />
+      <BlogSEO slug="housed-redesign" />
       <Header />
       <BlogProgressBar />
 
@@ -91,16 +83,16 @@ const HousedRedesign = () => {
           <nav className="blog__toc card">
             <h2 className="blog__toc-title">{t('blog.inThisArticle')}</h2>
             <ol className="blog__toc-list">
-              <li><a href="#why">{t('posts.housedRedesign.tocWhy')}</a></li>
-              <li><a href="#audit">{t('posts.housedRedesign.tocAudit')}</a></li>
-              <li><a href="#goals">{t('posts.housedRedesign.tocGoals')}</a></li>
-              <li><a href="#ia">{t('posts.housedRedesign.tocIa')}</a></li>
-              <li><a href="#clubs">{t('posts.housedRedesign.tocClubs')}</a></li>
-              <li><a href="#memberships">{t('posts.housedRedesign.tocMemberships')}</a></li>
-              <li><a href="#booking">{t('posts.housedRedesign.tocBooking')}</a></li>
-              <li><a href="#journal">{t('posts.housedRedesign.tocJournal')}</a></li>
-              <li><a href="#migration">{t('posts.housedRedesign.tocMigration')}</a></li>
-              <li><a href="#takeaways">{t('posts.housedRedesign.tocTakeaways')}</a></li>
+              <li><FragmentLink href="#why">{t('posts.housedRedesign.tocWhy')}</FragmentLink></li>
+              <li><FragmentLink href="#audit">{t('posts.housedRedesign.tocAudit')}</FragmentLink></li>
+              <li><FragmentLink href="#goals">{t('posts.housedRedesign.tocGoals')}</FragmentLink></li>
+              <li><FragmentLink href="#ia">{t('posts.housedRedesign.tocIa')}</FragmentLink></li>
+              <li><FragmentLink href="#clubs">{t('posts.housedRedesign.tocClubs')}</FragmentLink></li>
+              <li><FragmentLink href="#memberships">{t('posts.housedRedesign.tocMemberships')}</FragmentLink></li>
+              <li><FragmentLink href="#booking">{t('posts.housedRedesign.tocBooking')}</FragmentLink></li>
+              <li><FragmentLink href="#journal">{t('posts.housedRedesign.tocJournal')}</FragmentLink></li>
+              <li><FragmentLink href="#migration">{t('posts.housedRedesign.tocMigration')}</FragmentLink></li>
+              <li><FragmentLink href="#takeaways">{t('posts.housedRedesign.tocTakeaways')}</FragmentLink></li>
             </ol>
           </nav>
 
@@ -352,7 +344,7 @@ const HousedRedesign = () => {
             </div>
           </div>
 
-          <ShareButtons title={TITLE} />
+          <ShareButtons title={t('posts.housedRedesign.title')} />
 
           <BlogPrevNext currentSlug="housed-redesign" />
 

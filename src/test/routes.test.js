@@ -1,6 +1,8 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { caseStudyRoutesFrom, parseProjects } from '../../scripts/site-routes.mjs';
+import { buildFeed } from '../../scripts/feeds.mjs';
+import { postTranslations } from '../i18n/posts';
 import {
   DEFAULT_LANG,
   LOCALE_CODES,
@@ -34,6 +36,12 @@ describe('locale paths', () => {
 
   it('treats an unprefixed path as the default language', () => {
     expect(splitLocalePath('/blog')).toEqual({ lang: DEFAULT_LANG, path: '/blog' });
+  });
+
+  it('normalizes trailing slashes consistently for work links in all languages', () => {
+    for (const lang of LOCALE_CODES) {
+      expect(splitLocalePath(localizedPath(lang, '/work/'))).toEqual({ lang, path: '/work' });
+    }
   });
 
   // A project or post slug colliding with a locale segment would make that
@@ -146,6 +154,18 @@ describe('project data', () => {
   it('gives every post a machine-readable date for JSON-LD and RSS', () => {
     for (const post of posts) {
       expect(post.isoDate, `${post.slug} is missing isoDate`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+
+  it('uses the published English title and excerpt for each RSS item', () => {
+    const feed = new DOMParser().parseFromString(buildFeed(), 'application/xml');
+    const items = [...feed.querySelectorAll('item')];
+    expect(items).toHaveLength(posts.length);
+    for (const { key, slug } of posts) {
+      const item = items.find((node) => node.querySelector('link').textContent.endsWith('/blog/' + slug));
+      const { title, excerpt } = postTranslations[key].en;
+      expect(item?.querySelector('title').textContent).toBe(title);
+      expect(item?.querySelector('description').textContent).toBe(excerpt);
     }
   });
 });

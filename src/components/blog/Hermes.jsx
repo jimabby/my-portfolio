@@ -1,5 +1,6 @@
 import ProjectStory from '../portfolio/ProjectStory';
 import ProjectBack from '../portfolio/ProjectBack';
+import FragmentLink from '../FragmentLink';
 import Header from "../header/Header";
 import Footer from "../footer/Footer";
 import BlogProgressBar from "./BlogProgressBar";
@@ -24,12 +25,7 @@ const Hermes = () => {
   const { t } = useLanguage();
   return (
     <>
-      <BlogSEO
-        title="Hermes - An AI-Powered Email Client"
-        description="A full-featured email client with Claude AI built in. Connect Gmail, Outlook, or any IMAP account and use 9 AI writing modes to compose better emails."
-        ogImage="hermes.jpg"
-        slug="hermes"
-      />
+      <BlogSEO slug="hermes" />
       <Header />
       <BlogProgressBar />
 
@@ -74,14 +70,14 @@ const Hermes = () => {
           <nav className="blog__toc card">
             <h2 className="blog__toc-title">{t('blog.inThisArticle')}</h2>
             <ol className="blog__toc-list">
-              <li><a href="#multi-account">{t('posts.hermes.tocMultiAccount')}</a></li>
-              <li><a href="#email-client">{t('posts.hermes.tocEmailClient')}</a></li>
-              <li><a href="#ai-summary">{t('posts.hermes.tocAiSummary')}</a></li>
-              <li><a href="#ai-assist">{t('posts.hermes.tocAiAssist')}</a></li>
-              <li><a href="#ai-assistant">{t('posts.hermes.tocAiAssistant')}</a></li>
-              <li><a href="#smart-category">{t('posts.hermes.tocSmartCategory')}</a></li>
-              <li><a href="#desktop">{t('posts.hermes.tocDesktop')}</a></li>
-              <li><a href="#try-it">{t('posts.hermes.tocTryIt')}</a></li>
+              <li><FragmentLink href="#multi-account">{t('posts.hermes.tocMultiAccount')}</FragmentLink></li>
+              <li><FragmentLink href="#email-client">{t('posts.hermes.tocEmailClient')}</FragmentLink></li>
+              <li><FragmentLink href="#ai-summary">{t('posts.hermes.tocAiSummary')}</FragmentLink></li>
+              <li><FragmentLink href="#ai-assist">{t('posts.hermes.tocAiAssist')}</FragmentLink></li>
+              <li><FragmentLink href="#ai-assistant">{t('posts.hermes.tocAiAssistant')}</FragmentLink></li>
+              <li><FragmentLink href="#smart-category">{t('posts.hermes.tocSmartCategory')}</FragmentLink></li>
+              <li><FragmentLink href="#desktop">{t('posts.hermes.tocDesktop')}</FragmentLink></li>
+              <li><FragmentLink href="#try-it">{t('posts.hermes.tocTryIt')}</FragmentLink></li>
             </ol>
           </nav>
 
@@ -321,7 +317,7 @@ const Hermes = () => {
           </div>
 
           {/* SHARE */}
-          <ShareButtons title="Hermes - An AI-Powered Email Client" />
+          <ShareButtons title={t('posts.hermes.title')} />
 
           {/* PREV / NEXT */}
           <BlogPrevNext currentSlug="hermes" />

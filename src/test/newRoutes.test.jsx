@@ -81,9 +81,27 @@ describe('the resume page', () => {
   });
 });
 
+describe.each([
+  ['/blog', 'Search articles', 'All', posts],
+  ['/work', 'Search projects', 'all', projectsData],
+])('%s filters', (path, label, query, entries) => {
+  it('keeps the literal search term when it matches the default category', async () => {
+    renderAt(path);
+    const input = await screen.findByRole('textbox', { name: label });
+    fireEvent.change(input, { target: { value: query } });
+    expect(input).toHaveValue(query);
+  });
+
+  it('ignores an obsolete category in shared links', async () => {
+    renderAt(`${path}?category=Retired`);
+    expect(await screen.findByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(entries.length);
+  });
+});
+
 describe('blog filters in the URL', () => {
   it('applies a category from the query string on first render', async () => {
-    renderAt('/blog?category=Project');
+    renderAt('/blog?category=pRoJeCt');
     expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
 
     const projectPosts = posts.filter((post) => post.category === 'Project');

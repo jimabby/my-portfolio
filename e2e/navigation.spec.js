@@ -42,6 +42,35 @@ test('client navigation replaces the initial page metadata and manifest', async 
   await expect(page.locator('link[type="application/rss+xml"]')).toHaveCount(1);
 });
 
+test('the Ningbo photo essay fits a phone and loads all 21 photos', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/zh-Hans/blog/park-hyatt-ningbo');
+  await expect(page.locator('#red')).toContainText('前裴君庙');
+  for (const sight of ['东钱湖', '小普陀', '韩岭老街', '天主堂', '天一阁']) {
+    await expect(page.locator('#sights')).toContainText(sight);
+  }
+  const photos = page.locator('main img.blog__img');
+  await expect(photos).toHaveCount(21);
+  const sources = await photos.evaluateAll(async (images) => {
+    // Fetch the offscreen lazy images as well, then verify Chrome can decode them.
+    for (const img of images) img.loading = 'eager';
+    await Promise.all(images.map((img) => img.decode()));
+    return images.map((img) => img.currentSrc);
+  });
+  expect(new Set(sources).size).toBe(21);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+});
+
+test('translated post titles survive mounting and sharing', async ({ page }) => {
+  await page.goto('/zh-Hans/blog/grand-hotel-taipei');
+  const title = await page.locator('main h1').innerText();
+  expect(title).toContain('圆山');
+  await expect(page).toHaveTitle(title);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+  const shareUrl = await page.locator('.share__btn--twitter').getAttribute('href');
+  expect(new URL(shareUrl).searchParams.get('text')).toBe(title);
+});
+
 test('article anchors clear the header on first load, clicks and language changes', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const checkHeading = async (id) => {

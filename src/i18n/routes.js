@@ -47,7 +47,7 @@ export const splitLocalePath = (pathname) => {
   if (PREFIXED_LOCALES.includes(first)) {
     return { lang: first, path: `/${rest.join('/')}`.replace(/\/$/, '') || '/' };
   }
-  return { lang: DEFAULT_LANG, path: pathname || '/' };
+  return { lang: DEFAULT_LANG, path: pathname.replace(/\/$/, '') || '/' };
 };
 
 // Build the URL for a canonical path in a given language.

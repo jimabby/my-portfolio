@@ -1,4 +1,5 @@
 import { posts } from './postsData';
+import { useLocation } from 'react-router';
 import { useLanguage } from '../../i18n/LanguageContext';
 // Pulls the article prose into this chunk instead of the entry bundle.
 import '../../i18n/posts/register';
@@ -6,6 +7,7 @@ import LocaleLink from "../../i18n/LocaleLink";
 
 const BlogPrevNext = ({ currentSlug }) => {
   const { t } = useLanguage();
+  const { state } = useLocation();
   const idx = posts.findIndex(p => p.slug === currentSlug);
   const next = posts[idx - 1];
   const prev = posts[idx + 1];
@@ -22,6 +24,7 @@ const BlogPrevNext = ({ currentSlug }) => {
       {prev ? (
         <LocaleLink
           to={`/blog/${prev.slug}`}
+          state={state}
           className="blog__prevnext-link blog__prevnext-link--prev"
           onClick={scrollToTop}
         >
@@ -36,6 +39,7 @@ const BlogPrevNext = ({ currentSlug }) => {
       {next ? (
         <LocaleLink
           to={`/blog/${next.slug}`}
+          state={state}
           className="blog__prevnext-link blog__prevnext-link--next"
           onClick={scrollToTop}
         >

@@ -4,8 +4,7 @@
 // sitemap and RSS generators, so those can never drift out of sync with each
 // other the way the hand-maintained public/sitemap.xml did.
 
-import parkHyattNingbo from '../src/i18n/posts/parkHyattNingbo.mjs';
-import ritzCarltonNanjing from '../src/i18n/posts/ritzCarltonNanjing.mjs';
+import { postTranslations } from '../src/i18n/posts/index.js';
 
 export const SITE_URL = 'https://jimkong-portfolio.vercel.app';
 export const AUTHOR = 'Jim Kong';
@@ -48,9 +47,7 @@ export const localizedPath = (lang, path = '/') => {
 export const BLOG_POSTS = [
   {
     path: '/blog/park-hyatt-ningbo',
-    title: parkHyattNingbo.en.title,
-    description: parkHyattNingbo.en.excerpt,
-    translations: parkHyattNingbo,
+    translations: postTranslations.parkHyattNingbo,
     image: '/og/park-hyatt-ningbo.jpg',
     published: '2026-12-31',
     source: 'src/assets/ningbo/room.webp',
@@ -58,9 +55,7 @@ export const BLOG_POSTS = [
   },
   {
     path: '/blog/ritz-carlton-nanjing',
-    title: ritzCarltonNanjing.en.title,
-    description: ritzCarltonNanjing.en.excerpt,
-    translations: ritzCarltonNanjing,
+    translations: postTranslations.ritzCarltonNanjing,
     image: '/og/ritz-carlton-nanjing.jpg',
     published: '2026-12-24',
     source: 'src/assets/nanjing/hotel.webp',
@@ -68,9 +63,7 @@ export const BLOG_POSTS = [
   },
   {
     path: '/blog/graveyard-shift',
-    title: 'Graveyard Shift - A Graveyard for Job Rejections, Built with Kiro',
-    description:
-      "Every rejected job application becomes a tombstone, and an AI coroner performs its autopsy: what killed it, and three steps so the next one doesn't die the same way. Built with Kiro for the Kiroween 2026 hackathon.",
+    translations: postTranslations.graveyardShift,
     image: '/og/graveyard-shift.jpg',
     published: '2026-12-04',
     source: 'src/assets/graveyard-shift/graveyard-shift-graveyard.webp',
@@ -78,27 +71,21 @@ export const BLOG_POSTS = [
   },
   {
     path: '/blog/policy-time-machine',
-    title: "Policy Time Machine - Try Tomorrow's Rules on Yesterday's Decisions",
-    description:
-      'An Airflow project that replays two years of past decisions under a proposed rule, shows which sentence caused each change, and turns human rulings into a regression suite for the next proposal.',
+    translations: postTranslations.policyTimeMachine,
     image: '/og/policy-time-machine.jpg',
     published: '2026-09-24',
     art: 'scripts/og-art/policy-time-machine.webp',
   },
   {
     path: '/blog/housed-redesign',
-    title: 'Rebuilding Housed - From Brochure Site to Booking Platform',
-    description:
-      'How the Housed website moved from a nine-page brochure to a club-by-club platform: auditing the old site, rebuilding the information architecture, and cutting over without losing the URLs.',
+    translations: postTranslations.housedRedesign,
     image: '/og/housed-redesign.jpg',
     published: '2026-08-20',
     art: 'scripts/og-art/housed-redesign.webp',
   },
   {
     path: '/blog/grand-hotel-taipei',
-    title: 'Staying at the Grand Hotel Taipei',
-    description:
-      'A personal April stay at the Grand Hotel Taipei, from the red-pillared entrance and grand lobby to quiet corridors, city views, and slow moments around the grounds.',
+    translations: postTranslations.grandHotelTaipei,
     image: '/og/grand-hotel-taipei.jpg',
     published: '2026-04-15',
     source: 'src/assets/taipei-taoyuan/taipei-taoyuan-9.webp',
@@ -106,18 +93,14 @@ export const BLOG_POSTS = [
   },
   {
     path: '/blog/hiro',
-    title: 'Hiro - The AI Job Application Agent',
-    description:
-      'Hiro scrapes Seek, Indeed, and LinkedIn on a schedule, scores every job against your resume, tailors your application, and submits - all while you sleep.',
+    translations: postTranslations.hiro,
     image: '/og/hiro.jpg',
     published: '2026-03-20',
     art: 'scripts/og-art/hiro.webp',
   },
   {
     path: '/blog/hermes',
-    title: 'Hermes - An AI-Powered Email Client',
-    description:
-      'A full-featured email client with Claude AI built in. Connect Gmail, Outlook, or any IMAP account and use 9 AI writing modes to compose better emails.',
+    translations: postTranslations.hermes,
     image: '/og/hermes.jpg',
     published: '2026-03-05',
     source: 'src/assets/hermes/Hermes_overview.webp',
@@ -125,14 +108,17 @@ export const BLOG_POSTS = [
   },
   {
     path: '/blog/m-mode',
-    title: 'Understanding M Mode',
-    description:
-      'Learn how shutter speed, aperture, and ISO work together to give you full creative control over your camera - with practical examples you can try right away.',
+    translations: postTranslations.mMode,
     image: '/og/m-mode.jpg',
     published: '2025-02-10',
     art: 'scripts/og-art/m-mode.webp',
   },
-];
+].map((post) => ({
+  ...post,
+  // RSS, generated cards and the assistant use the English article copy.
+  title: post.translations.en.title,
+  description: post.translations.en.excerpt,
+}));
 
 // Both indexes surface new writing. Keep unchanged case studies on their own dates.
 const indexUpdated = BLOG_POSTS.reduce(

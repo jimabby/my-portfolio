@@ -11,7 +11,9 @@ import "../../i18n/posts/register";
 import "./blog.css";
 
 import Img from '../image/Img';
-import LocaleLink from '../../i18n/LocaleLink';
+import ProjectBack from '../portfolio/ProjectBack';
+import FragmentLink from '../FragmentLink';
+
 const PhotoTravelPost = ({ postKey, slug, date, city, hero, photos, sections }) => {
   const { t } = useLanguage();
   const copy = key => t(`posts.${postKey}.${key}`);
@@ -25,14 +27,13 @@ const PhotoTravelPost = ({ postKey, slug, date, city, hero, photos, sections }) 
 
   return (
     <>
-      <BlogSEO title={copy('title')} description={copy('excerpt')}
-        ogImage={`${slug}.jpg`} slug={slug} />
+      <BlogSEO slug={slug} />
       <Header />
       <BlogProgressBar />
       <main className={`blog blog--single blog--travel blog--photo-story blog--${city} section`} id="main-content">
         <div className="blog__container container">
           <div className="blog__back-wrapper">
-            <LocaleLink to="/blog" className="blog__back-button">{t('blog.backToBlog')}</LocaleLink>
+            <ProjectBack blog className="blog__back-button" />
           </div>
           <header className="blog__hero card">
             <div className="blog__post-meta">
@@ -53,7 +54,7 @@ const PhotoTravelPost = ({ postKey, slug, date, city, hero, photos, sections }) 
             <h2 className="blog__toc-title">{t('blog.inThisArticle')}</h2>
             <ol className="blog__toc-list">
               {sections.map(({ id }) => (
-                <li key={id}><a href={`#${id}`}>{copy(id + 'Heading')}</a></li>
+                <li key={id}><FragmentLink href={`#${id}`}>{copy(id + 'Heading')}</FragmentLink></li>
               ))}
             </ol>
           </nav>
@@ -91,9 +92,7 @@ const PhotoTravelPost = ({ postKey, slug, date, city, hero, photos, sections }) 
           <BlogPrevNext currentSlug={slug} />
 
           <div className="blog__back-wrapper blog__back-wrapper--bottom">
-            <LocaleLink to="/blog" className="blog__back-button">
-              {t('blog.backToBlog')}
-            </LocaleLink>
+            <ProjectBack blog className="blog__back-button" />
           </div>
         </div>
       </main>

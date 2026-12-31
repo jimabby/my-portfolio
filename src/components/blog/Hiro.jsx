@@ -9,18 +9,14 @@ import { useLanguage } from "../../i18n/LanguageContext";
 // Pulls the article prose into this chunk instead of the entry bundle.
 import "../../i18n/posts/register";
 import "./blog.css";
-import LocaleLink from "../../i18n/LocaleLink";
+import ProjectBack from '../portfolio/ProjectBack';
+import FragmentLink from '../FragmentLink';
 
 const Hiro = () => {
   const { t } = useLanguage();
   return (
     <>
-      <BlogSEO
-        title="Hiro - The AI Job Application Agent"
-        description="Hiro scrapes Seek, Indeed, and LinkedIn on a schedule, scores every job against your resume, tailors your application, and submits - all while you sleep."
-        ogImage="hiro.jpg"
-        slug="hiro"
-      />
+      <BlogSEO slug="hiro" />
       <Header />
       <BlogProgressBar />
 
@@ -29,9 +25,7 @@ const Hiro = () => {
 
           {/* Back button */}
           <div className="blog__back-wrapper">
-            <LocaleLink to="/blog" className="blog__back-button">
-              {t('blog.backToBlog')}
-            </LocaleLink>
+            <ProjectBack blog className="blog__back-button" />
           </div>
 
           {/* HERO */}
@@ -62,16 +56,16 @@ const Hiro = () => {
           <nav className="blog__toc card">
             <h2 className="blog__toc-title">{t('blog.inThisArticle')}</h2>
             <ol className="blog__toc-list">
-              <li><a href="#problem">{t('posts.hiro.tocProblem')}</a></li>
-              <li><a href="#scraping">{t('posts.hiro.tocScraping')}</a></li>
-              <li><a href="#ai-scoring">{t('posts.hiro.tocAiScoring')}</a></li>
-              <li><a href="#tailoring">{t('posts.hiro.tocTailoring')}</a></li>
-              <li><a href="#auto-apply">{t('posts.hiro.tocAutoApply')}</a></li>
-              <li><a href="#dashboard">{t('posts.hiro.tocDashboard')}</a></li>
-              <li><a href="#job-detail">{t('posts.hiro.tocJobDetail')}</a></li>
-              <li><a href="#analytics">{t('posts.hiro.tocAnalytics')}</a></li>
-              <li><a href="#scheduling">{t('posts.hiro.tocScheduling')}</a></li>
-              <li><a href="#try-it">{t('posts.hiro.tocTryIt')}</a></li>
+              <li><FragmentLink href="#problem">{t('posts.hiro.tocProblem')}</FragmentLink></li>
+              <li><FragmentLink href="#scraping">{t('posts.hiro.tocScraping')}</FragmentLink></li>
+              <li><FragmentLink href="#ai-scoring">{t('posts.hiro.tocAiScoring')}</FragmentLink></li>
+              <li><FragmentLink href="#tailoring">{t('posts.hiro.tocTailoring')}</FragmentLink></li>
+              <li><FragmentLink href="#auto-apply">{t('posts.hiro.tocAutoApply')}</FragmentLink></li>
+              <li><FragmentLink href="#dashboard">{t('posts.hiro.tocDashboard')}</FragmentLink></li>
+              <li><FragmentLink href="#job-detail">{t('posts.hiro.tocJobDetail')}</FragmentLink></li>
+              <li><FragmentLink href="#analytics">{t('posts.hiro.tocAnalytics')}</FragmentLink></li>
+              <li><FragmentLink href="#scheduling">{t('posts.hiro.tocScheduling')}</FragmentLink></li>
+              <li><FragmentLink href="#try-it">{t('posts.hiro.tocTryIt')}</FragmentLink></li>
             </ol>
           </nav>
 
@@ -373,16 +367,14 @@ const Hiro = () => {
           </div>
 
           {/* SHARE */}
-          <ShareButtons title="Hiro - The AI Job Application Agent" />
+          <ShareButtons title={t('posts.hiro.title')} />
 
           {/* PREV / NEXT */}
           <BlogPrevNext currentSlug="hiro" />
 
           {/* BOTTOM BACK NAV */}
           <div className="blog__back-wrapper blog__back-wrapper--bottom">
-            <LocaleLink to="/blog" className="blog__back-button">
-              {t('blog.backToBlog')}
-            </LocaleLink>
+            <ProjectBack blog className="blog__back-button" />
           </div>
 
         </div>

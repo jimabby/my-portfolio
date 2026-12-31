@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import "./scrollup.css";
 import { useLanguage } from "../../i18n/LanguageContext";
+import FragmentLink from '../FragmentLink';
 
 // Back to top. A ring round the button's edge fills as the visitor reads down
 // the page, like a progress indicator; pressing it goes back to the start.
@@ -35,9 +36,9 @@ const ScrollUp = () => {
   // The icon is the whole of the link's content, so without a label this is the
   // one icon control on the site a screen reader announces as just "link".
   return (
-    <a href="#top" className="scrollup" aria-label={t('nav.backToTop')}>
+    <FragmentLink href="#top" className="scrollup" aria-label={t('nav.backToTop')}>
       <i className="uil uil-arrow-up scrollup__icon" aria-hidden="true"></i>
-    </a>
+    </FragmentLink>
   );
 };
 

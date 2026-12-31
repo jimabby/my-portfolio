@@ -1,5 +1,5 @@
 import { useCallback, useMemo } from 'react';
-import { useSearchParams } from 'react-router';
+import { useLocation, useSearchParams } from 'react-router';
 import Header from '../header/Header';
 import Footer from '../footer/Footer';
 import ScrollUp from '../scrollup/ScrollUp';
@@ -23,8 +23,10 @@ const Blog = () => {
   // button should undo a filter rather than leave the page — neither of which
   // works when the only record of the choice is a useState.
   const [searchParams, setSearchParams] = useSearchParams();
+  const { search } = useLocation();
 
-  const activeCategory = searchParams.get('category') || 'All';
+  const requestedCategory = searchParams.get('category')?.toLowerCase();
+  const activeCategory = categories.find((cat) => cat.toLowerCase() === requestedCategory) ?? 'All';
   const query = searchParams.get('q') || '';
   const activeTags = useMemo(() => {
     const raw = searchParams.get('tags');
@@ -38,7 +40,7 @@ const Blog = () => {
     (changes) => {
       const next = new URLSearchParams(searchParams);
       for (const [key, value] of Object.entries(changes)) {
-        if (!value || value === 'All') next.delete(key);
+        if (!value || (key === 'category' && value === 'All')) next.delete(key);
         else next.set(key, value);
       }
       // Typing in the search box must not push a history entry per keystroke.
@@ -205,6 +207,7 @@ const Blog = () => {
                 </div>
                 <LocaleLink
                   to={`/blog/${post.slug}`}
+                  state={{ returnTo: `/blog${search}` }}
                   className="blog__card-link"
                   aria-label={`${t('blog.readArticle')} — ${t(`posts.${post.key}.title`, post.title)}`}
                 >

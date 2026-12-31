@@ -29,7 +29,8 @@ import galleryImage15 from "../../assets/taipei-taoyuan/taipei-taoyuan-15.webp";
 import galleryImage17 from "../../assets/taipei-taoyuan/taipei-taoyuan-17.webp";
 import galleryImage18 from "../../assets/taipei-taoyuan/taipei-taoyuan-18.webp";
 import Img from '../image/Img';
-import LocaleLink from "../../i18n/LocaleLink";
+import ProjectBack from '../portfolio/ProjectBack';
+import FragmentLink from '../FragmentLink';
 
 const GrandHotelTaipei = () => {
   const { t } = useLanguage();
@@ -43,12 +44,7 @@ const GrandHotelTaipei = () => {
 
   return (
     <>
-      <BlogSEO
-        title="Staying at the Grand Hotel Taipei"
-        description="A personal April stay at the Grand Hotel Taipei, from the red-pillared entrance and grand lobby to quiet corridors, city views, and slow moments around the grounds."
-        ogImage="grand-hotel-taipei.jpg"
-        slug="grand-hotel-taipei"
-      />
+      <BlogSEO slug="grand-hotel-taipei" />
       <Header />
       <BlogProgressBar />
 
@@ -56,9 +52,7 @@ const GrandHotelTaipei = () => {
         <div className="blog__container container">
 
           <div className="blog__back-wrapper">
-            <LocaleLink to="/blog" className="blog__back-button">
-              {t('blog.backToBlog')}
-            </LocaleLink>
+            <ProjectBack blog className="blog__back-button" />
           </div>
 
           <header className="blog__hero card">
@@ -90,16 +84,16 @@ const GrandHotelTaipei = () => {
           <nav className="blog__toc card">
             <h2 className="blog__toc-title">{t('blog.inThisArticle')}</h2>
             <ol className="blog__toc-list">
-              <li><a href="#arrival">{t('posts.grandHotelTaipei.tocArrival')}</a></li>
-              <li><a href="#lobby">{t('posts.grandHotelTaipei.tocLobby')}</a></li>
-              <li><a href="#stay">{t('posts.grandHotelTaipei.tocStay')}</a></li>
-              <li><a href="#room">{t('posts.grandHotelTaipei.tocRoom')}</a></li>
-              <li><a href="#dining">{t('posts.grandHotelTaipei.tocDining')}</a></li>
-              <li><a href="#details">{t('posts.grandHotelTaipei.tocDetails')}</a></li>
-              <li><a href="#tunnels">{t('posts.grandHotelTaipei.tocTunnels')}</a></li>
-              <li><a href="#views">{t('posts.grandHotelTaipei.tocViews')}</a></li>
-              <li><a href="#gallery">{t('posts.grandHotelTaipei.tocGallery')}</a></li>
-              <li><a href="#reflection">{t('posts.grandHotelTaipei.tocReflection')}</a></li>
+              <li><FragmentLink href="#arrival">{t('posts.grandHotelTaipei.tocArrival')}</FragmentLink></li>
+              <li><FragmentLink href="#lobby">{t('posts.grandHotelTaipei.tocLobby')}</FragmentLink></li>
+              <li><FragmentLink href="#stay">{t('posts.grandHotelTaipei.tocStay')}</FragmentLink></li>
+              <li><FragmentLink href="#room">{t('posts.grandHotelTaipei.tocRoom')}</FragmentLink></li>
+              <li><FragmentLink href="#dining">{t('posts.grandHotelTaipei.tocDining')}</FragmentLink></li>
+              <li><FragmentLink href="#details">{t('posts.grandHotelTaipei.tocDetails')}</FragmentLink></li>
+              <li><FragmentLink href="#tunnels">{t('posts.grandHotelTaipei.tocTunnels')}</FragmentLink></li>
+              <li><FragmentLink href="#views">{t('posts.grandHotelTaipei.tocViews')}</FragmentLink></li>
+              <li><FragmentLink href="#gallery">{t('posts.grandHotelTaipei.tocGallery')}</FragmentLink></li>
+              <li><FragmentLink href="#reflection">{t('posts.grandHotelTaipei.tocReflection')}</FragmentLink></li>
             </ol>
           </nav>
 
@@ -325,14 +319,12 @@ const GrandHotelTaipei = () => {
             </div>
           </div>
 
-          <ShareButtons title="Staying at the Grand Hotel Taipei" />
+          <ShareButtons title={t('posts.grandHotelTaipei.title')} />
 
           <BlogPrevNext currentSlug="grand-hotel-taipei" />
 
           <div className="blog__back-wrapper blog__back-wrapper--bottom">
-            <LocaleLink to="/blog" className="blog__back-button">
-              {t('blog.backToBlog')}
-            </LocaleLink>
+            <ProjectBack blog className="blog__back-button" />
           </div>
         </div>
       </main>

@@ -5,6 +5,7 @@ import './App.css';
 import About from './components/about/About';
 import Contact from './components/contact/Contact';
 import Footer from './components/footer/Footer';
+import FragmentLink from './components/FragmentLink';
 import Header from './components/header/Header';
 import Home from './components/home/Home';
 import ProjectAnalytics from './components/portfolio/ProjectAnalytics';
@@ -210,7 +211,7 @@ export function AppRoutes() {
   return (
     <>
       <div id="top"></div>
-      <a href="#main-content" className="skip-link">{t('nav.skipToContent')}</a>
+      <FragmentLink href="#main-content" className="skip-link">{t('nav.skipToContent')}</FragmentLink>
       <ProjectAnalytics />
       <Suspense fallback={null}>
         {/* Wait for lazy routes to mount their anchor targets before scrolling. */}

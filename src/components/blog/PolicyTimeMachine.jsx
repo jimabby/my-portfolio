@@ -25,11 +25,8 @@ import sweepChartDark from "../../assets/policy-time-machine/ptm-chart-sweep-dar
 import segmentsChart from "../../assets/policy-time-machine/ptm-chart-segments.svg";
 import segmentsChartDark from "../../assets/policy-time-machine/ptm-chart-segments-dark.svg";
 import Img from '../image/Img';
-import LocaleLink from "../../i18n/LocaleLink";
-
-const TITLE = "Policy Time Machine - Try Tomorrow's Rules on Yesterday's Decisions";
-const DESCRIPTION =
-  'An Airflow project that replays two years of past decisions under a proposed rule, shows which sentence caused each change, and turns human rulings into a regression suite for the next proposal.';
+import ProjectBack from '../portfolio/ProjectBack';
+import FragmentLink from '../FragmentLink';
 
 const REPO_URL = 'https://github.com/jimabby/policy-time-machine';
 // The id from the YouTube URL. Emptied, the player links to the video file in
@@ -52,12 +49,7 @@ const PolicyTimeMachine = () => {
 
   return (
     <>
-      <BlogSEO
-        title={TITLE}
-        description={DESCRIPTION}
-        ogImage="policy-time-machine.jpg"
-        slug="policy-time-machine"
-      />
+      <BlogSEO slug="policy-time-machine" />
       <Header />
       <BlogProgressBar />
 
@@ -65,9 +57,7 @@ const PolicyTimeMachine = () => {
         <div className="blog__container container">
 
           <div className="blog__back-wrapper">
-            <LocaleLink to="/blog" className="blog__back-button">
-              {t('blog.backToBlog')}
-            </LocaleLink>
+            <ProjectBack blog className="blog__back-button" />
           </div>
 
           {/* HERO */}
@@ -108,16 +98,16 @@ const PolicyTimeMachine = () => {
           <nav className="blog__toc card">
             <h2 className="blog__toc-title">{t('blog.inThisArticle')}</h2>
             <ol className="blog__toc-list">
-              <li><a href="#problem">{t('posts.policyTimeMachine.tocProblem')}</a></li>
-              <li><a href="#replay">{t('posts.policyTimeMachine.tocReplay')}</a></li>
-              <li><a href="#twist">{t('posts.policyTimeMachine.tocTwist')}</a></li>
-              <li><a href="#point-in-time">{t('posts.policyTimeMachine.tocPit')}</a></li>
-              <li><a href="#people">{t('posts.policyTimeMachine.tocPeople')}</a></li>
-              <li><a href="#sweep">{t('posts.policyTimeMachine.tocSweep')}</a></li>
-              <li><a href="#trust">{t('posts.policyTimeMachine.tocTrust')}</a></li>
-              <li><a href="#airflow">{t('posts.policyTimeMachine.tocAirflow')}</a></li>
-              <li><a href="#lessons">{t('posts.policyTimeMachine.tocLessons')}</a></li>
-              <li><a href="#try-it">{t('posts.policyTimeMachine.tocTryIt')}</a></li>
+              <li><FragmentLink href="#problem">{t('posts.policyTimeMachine.tocProblem')}</FragmentLink></li>
+              <li><FragmentLink href="#replay">{t('posts.policyTimeMachine.tocReplay')}</FragmentLink></li>
+              <li><FragmentLink href="#twist">{t('posts.policyTimeMachine.tocTwist')}</FragmentLink></li>
+              <li><FragmentLink href="#point-in-time">{t('posts.policyTimeMachine.tocPit')}</FragmentLink></li>
+              <li><FragmentLink href="#people">{t('posts.policyTimeMachine.tocPeople')}</FragmentLink></li>
+              <li><FragmentLink href="#sweep">{t('posts.policyTimeMachine.tocSweep')}</FragmentLink></li>
+              <li><FragmentLink href="#trust">{t('posts.policyTimeMachine.tocTrust')}</FragmentLink></li>
+              <li><FragmentLink href="#airflow">{t('posts.policyTimeMachine.tocAirflow')}</FragmentLink></li>
+              <li><FragmentLink href="#lessons">{t('posts.policyTimeMachine.tocLessons')}</FragmentLink></li>
+              <li><FragmentLink href="#try-it">{t('posts.policyTimeMachine.tocTryIt')}</FragmentLink></li>
             </ol>
           </nav>
 
@@ -308,14 +298,12 @@ const PolicyTimeMachine = () => {
             </div>
           </div>
 
-          <ShareButtons title={TITLE} />
+          <ShareButtons title={t('posts.policyTimeMachine.title')} />
 
           <BlogPrevNext currentSlug="policy-time-machine" />
 
           <div className="blog__back-wrapper blog__back-wrapper--bottom">
-            <LocaleLink to="/blog" className="blog__back-button">
-              {t('blog.backToBlog')}
-            </LocaleLink>
+            <ProjectBack blog className="blog__back-button" />
           </div>
 
         </div>

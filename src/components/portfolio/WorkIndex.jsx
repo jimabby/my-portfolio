@@ -32,7 +32,10 @@ const WorkIndex = () => {
   // carried were not reachable at all.
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const filter = searchParams.get('category')?.toLowerCase() || 'all';
+  const requestedCategory = searchParams.get('category')?.toLowerCase();
+  const filter = projectsNav.some(({ name }) => name.toLowerCase() === requestedCategory)
+    ? requestedCategory
+    : 'all';
   const query = searchParams.get('q') || '';
   const activeTags = useMemo(() => {
     const raw = searchParams.get('tags');
@@ -46,7 +49,7 @@ const WorkIndex = () => {
     (changes) => {
       const next = new URLSearchParams(searchParams);
       for (const [key, value] of Object.entries(changes)) {
-        if (!value || value === 'all') next.delete(key);
+        if (!value || (key === 'category' && value === 'all')) next.delete(key);
         else next.set(key, value);
       }
       // Typing in the search box must not push a history entry per keystroke.

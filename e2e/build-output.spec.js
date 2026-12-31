@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import nanjing from '../src/i18n/posts/ritzCarltonNanjing.mjs';
+import { postTranslations } from '../src/i18n/posts/index.js';
 
 // What the build scripts emitted, checked over HTTP rather than by reading
 // dist/. If a route's file is missing or served under the wrong name, this
@@ -39,16 +39,22 @@ test.describe('prerendered head', () => {
     expect(html).toContain('/og/hermes.jpg');
   });
 
-  test('the Nanjing article ships localized link previews in every language', async ({ request }) => {
-    for (const lang of LOCALES) {
-      const response = await request.get(`${prefix(lang)}/blog/ritz-carlton-nanjing`);
-      expect(response.ok()).toBe(true);
-      const html = await response.text();
-      expect(html).toContain(`<title>${nanjing[lang].title}</title>`);
-      expect(html).toContain(`property="og:description" content="${nanjing[lang].excerpt}"`);
-      expect(html).toContain('/og/ritz-carlton-nanjing.jpg');
-    }
-  });
+  for (const [key, translations] of Object.entries(postTranslations)) {
+    const slug = key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);
+    test(`/blog/${slug} ships localized link previews in every language`, async ({ request }) => {
+      for (const lang of LOCALES) {
+        const response = await request.get(`${prefix(lang)}/blog/${slug}`);
+        expect(response.ok()).toBe(true);
+        const html = await response.text();
+        const { title, excerpt } = translations[lang];
+        const escaped = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;')
+          .replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+        expect(html).toContain(`<title>${escaped(title)}</title>`);
+        expect(html).toContain(`property="og:description" content="${escaped(excerpt)}"`);
+        expect(html).toContain(`/og/${slug}.jpg`);
+      }
+    });
+  }
 
   test('an indexable page says so exactly once', async ({ request }) => {
     const html = await (await request.get('/blog')).text();

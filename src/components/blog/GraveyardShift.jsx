@@ -19,11 +19,8 @@ import lightningShot from "../../assets/graveyard-shift/graveyard-shift-lightnin
 import dawnShot from "../../assets/graveyard-shift/graveyard-shift-dawn.webp";
 import tourShot from "../../assets/graveyard-shift/graveyard-shift-tour.webp";
 import Img from '../image/Img';
-import LocaleLink from "../../i18n/LocaleLink";
-
-const TITLE = 'Graveyard Shift - A Graveyard for Job Rejections, Built with Kiro';
-const DESCRIPTION =
-  "Every rejected job application becomes a tombstone, and an AI coroner performs its autopsy: what killed it, and three steps so the next one doesn't die the same way. Built with Kiro for the Kiroween 2026 hackathon.";
+import ProjectBack from '../portfolio/ProjectBack';
+import FragmentLink from '../FragmentLink';
 
 const DEMO_URL = 'https://graveyard-shift-psi.vercel.app';
 const REPO_URL = 'https://github.com/jimabby/graveyard-shift';
@@ -46,12 +43,7 @@ const GraveyardShift = () => {
 
   return (
     <>
-      <BlogSEO
-        title={TITLE}
-        description={DESCRIPTION}
-        ogImage="graveyard-shift.jpg"
-        slug="graveyard-shift"
-      />
+      <BlogSEO slug="graveyard-shift" />
       <Header />
       <BlogProgressBar />
 
@@ -59,9 +51,7 @@ const GraveyardShift = () => {
         <div className="blog__container container">
 
           <div className="blog__back-wrapper">
-            <LocaleLink to="/blog" className="blog__back-button">
-              {t('blog.backToBlog')}
-            </LocaleLink>
+            <ProjectBack blog className="blog__back-button" />
           </div>
 
           {/* HERO */}
@@ -95,12 +85,12 @@ const GraveyardShift = () => {
           <nav className="blog__toc card">
             <h2 className="blog__toc-title">{t('blog.inThisArticle')}</h2>
             <ol className="blog__toc-list">
-              <li><a href="#what">{k('tocWhat')}</a></li>
-              <li><a href="#omens">{k('tocOmens')}</a></li>
-              <li><a href="#kiro">{k('tocKiro')}</a></li>
-              <li><a href="#hooks">{k('tocHooks')}</a></li>
-              <li><a href="#lessons">{k('tocLessons')}</a></li>
-              <li><a href="#try-it">{k('tocTryIt')}</a></li>
+              <li><FragmentLink href="#what">{k('tocWhat')}</FragmentLink></li>
+              <li><FragmentLink href="#omens">{k('tocOmens')}</FragmentLink></li>
+              <li><FragmentLink href="#kiro">{k('tocKiro')}</FragmentLink></li>
+              <li><FragmentLink href="#hooks">{k('tocHooks')}</FragmentLink></li>
+              <li><FragmentLink href="#lessons">{k('tocLessons')}</FragmentLink></li>
+              <li><FragmentLink href="#try-it">{k('tocTryIt')}</FragmentLink></li>
             </ol>
           </nav>
 
@@ -233,14 +223,12 @@ const GraveyardShift = () => {
             </div>
           </div>
 
-          <ShareButtons title={TITLE} />
+          <ShareButtons title={t('posts.graveyardShift.title')} />
 
           <BlogPrevNext currentSlug="graveyard-shift" />
 
           <div className="blog__back-wrapper blog__back-wrapper--bottom">
-            <LocaleLink to="/blog" className="blog__back-button">
-              {t('blog.backToBlog')}
-            </LocaleLink>
+            <ProjectBack blog className="blog__back-button" />
           </div>
 
         </div>

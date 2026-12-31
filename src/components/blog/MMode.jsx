@@ -19,18 +19,14 @@ import longExposure from "../../assets/m-mode/long-exposure.webp"
 import ManualMode from "../../assets/m-mode/manual-mode.webp"
 import "./blog.css";
 import Img from '../image/Img';
-import LocaleLink from "../../i18n/LocaleLink";
+import ProjectBack from '../portfolio/ProjectBack';
+import FragmentLink from '../FragmentLink';
 
 const MMode = () => {
   const { t } = useLanguage();
   return (
     <>
-      <BlogSEO
-        title="Understanding M Mode"
-        description="Learn how shutter speed, aperture, and ISO work together to give you full creative control over your camera - with practical examples you can try right away."
-        ogImage="m-mode.jpg"
-        slug="m-mode"
-      />
+      <BlogSEO slug="m-mode" />
       <Header />
       <BlogProgressBar />
 
@@ -39,9 +35,7 @@ const MMode = () => {
 
           {/* Back button */}
           <div className="blog__back-wrapper">
-            <LocaleLink to="/blog" className="blog__back-button">
-              {t('blog.backToBlog')}
-            </LocaleLink>
+            <ProjectBack blog className="blog__back-button" />
           </div>
 
           {/* HERO */}
@@ -75,11 +69,11 @@ const MMode = () => {
           <nav className="blog__toc card">
             <h2 className="blog__toc-title">{t('blog.inThisArticle')}</h2>
             <ol className="blog__toc-list">
-              <li><a href="#step-1">{t('posts.mMode.toc1')}</a></li>
-              <li><a href="#step-2">{t('posts.mMode.toc2')}</a></li>
-              <li><a href="#work-together">{t('posts.mMode.toc3')}</a></li>
-              <li><a href="#examples">{t('posts.mMode.toc4')}</a></li>
-              <li><a href="#final-tips">{t('posts.mMode.toc5')}</a></li>
+              <li><FragmentLink href="#step-1">{t('posts.mMode.toc1')}</FragmentLink></li>
+              <li><FragmentLink href="#step-2">{t('posts.mMode.toc2')}</FragmentLink></li>
+              <li><FragmentLink href="#work-together">{t('posts.mMode.toc3')}</FragmentLink></li>
+              <li><FragmentLink href="#examples">{t('posts.mMode.toc4')}</FragmentLink></li>
+              <li><FragmentLink href="#final-tips">{t('posts.mMode.toc5')}</FragmentLink></li>
             </ol>
           </nav>
 
@@ -260,16 +254,14 @@ const MMode = () => {
           </div>
 
           {/* SHARE */}
-          <ShareButtons title="Understanding M Mode" />
+          <ShareButtons title={t('posts.mMode.title')} />
 
           {/* PREV / NEXT */}
           <BlogPrevNext currentSlug="m-mode" />
 
           {/* BOTTOM BACK NAV */}
           <div className="blog__back-wrapper blog__back-wrapper--bottom">
-            <LocaleLink to="/blog" className="blog__back-button">
-              {t('blog.backToBlog')}
-            </LocaleLink>
+            <ProjectBack blog className="blog__back-button" />
           </div>
 
         </div>
