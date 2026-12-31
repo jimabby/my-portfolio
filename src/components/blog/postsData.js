@@ -6,8 +6,22 @@ import housedRedesignThumb from '../../assets/housed-redesign/housed-redesign-ho
 import policyTimeMachineThumb from '../../assets/policy-time-machine/ptm-video-poster.webp';
 import graveyardShiftThumb from '../../assets/graveyard-shift/graveyard-shift-graveyard.webp';
 import nanjingThumb from '../../assets/nanjing/hotel.webp';
+import ningboThumb from '../../assets/ningbo/room.webp';
 
 export const posts = [
+  {
+    id: 9,
+    slug: 'park-hyatt-ningbo',
+    isoDate: '2026-12-31',
+    key: 'parkHyattNingbo',
+    title: 'A Night at Park Hyatt Ningbo',
+    category: 'Travel',
+    date: 'Dec 2026',
+    readTime: '3 min read',
+    tags: ['Ningbo', 'Travel', 'Photography'],
+    thumbnail: ningboThumb,
+    excerpt: 'A terrace room, breakfast and a walk along the canals at Park Hyatt Ningbo, on the shore of Dongqian Lake.',
+  },
   {
     id: 8,
     slug: 'ritz-carlton-nanjing',

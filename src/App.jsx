@@ -31,6 +31,7 @@ const Blog = lazy(() => import('./components/blog/Blog'));
 const MMode = lazy(() => import('./components/blog/MMode'));
 const Hermes = lazy(() => import('./components/blog/Hermes'));
 const Hiro = lazy(() => import('./components/blog/Hiro'));
+const ParkHyattNingbo = lazy(() => import('./components/blog/ParkHyattNingbo'));
 const RitzCarltonNanjing = lazy(() => import('./components/blog/RitzCarltonNanjing'));
 const GrandHotelTaipei = lazy(() => import('./components/blog/GrandHotelTaipei'));
 const HousedRedesign = lazy(() => import('./components/blog/HousedRedesign'));
@@ -186,6 +187,7 @@ const localePages = () => (
     <Route path="blog/m-mode" element={<MMode />} />
     <Route path="blog/hermes" element={<Hermes />} />
     <Route path="blog/hiro" element={<Hiro />} />
+    <Route path="blog/park-hyatt-ningbo" element={<ParkHyattNingbo />} />
     <Route path="blog/ritz-carlton-nanjing" element={<RitzCarltonNanjing />} />
     <Route path="blog/grand-hotel-taipei" element={<GrandHotelTaipei />} />
     <Route path="blog/housed-redesign" element={<HousedRedesign />} />

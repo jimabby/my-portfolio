@@ -9,6 +9,17 @@
 
 export const UPDATES = [
   {
+    id: '2026-12-31-park-hyatt-ningbo',
+    date: '2026-12-31',
+    tag: 'blog',
+    title: {
+      en: 'New travel post: A Night at Park Hyatt Ningbo',
+      'zh-Hans': '旅行新文：在宁波柏悦住一晚',
+      'zh-Hant': '旅行新文：在寧波柏悅住一晚',
+      ja: '新しい旅の記事：パーク ハイアット 寧波で過ごす一泊',
+    },
+  },
+  {
     id: '2026-12-24-ritz-carlton-nanjing',
     date: '2026-12-24',
     tag: 'blog',

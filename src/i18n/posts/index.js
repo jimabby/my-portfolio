@@ -8,9 +8,10 @@ import grandHotelTaipei from './grandHotelTaipei';
 import housedRedesign from './housedRedesign';
 import policyTimeMachine from './policyTimeMachine';
 import graveyardShift from './graveyardShift';
+import parkHyattNingbo from './parkHyattNingbo.mjs';
 import ritzCarltonNanjing from './ritzCarltonNanjing.mjs';
 
-const sources = { ritzCarltonNanjing, hermes, hiro, mMode, grandHotelTaipei, housedRedesign, policyTimeMachine, graveyardShift };
+const sources = { parkHyattNingbo, ritzCarltonNanjing, hermes, hiro, mMode, grandHotelTaipei, housedRedesign, policyTimeMachine, graveyardShift };
 
 const LANGS = ['en', 'zh-Hans', 'zh-Hant', 'ja'];
 

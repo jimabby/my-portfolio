@@ -1687,25 +1687,29 @@
   border-radius: 0;
 }
 
+.blog--ningbo {
+  --film-stock: 'NGB 400';
+}
+
 .blog--nanjing {
   --film-stock: 'NKG 400';
 }
 
-.blog--nanjing .blog__examples-grid + p {
+.blog--photo-story .blog__examples-grid + p {
   margin-top: 2.25rem;
 }
 
-.blog--nanjing .blog__heading {
+.blog--photo-story .blog__heading {
   text-wrap: balance;
 }
 
 @media screen and (max-width: 576px) {
-  .blog--nanjing:lang(zh) .blog__post-title {
+  .blog--photo-story:lang(zh) .blog__post-title {
     font-size: clamp(1.8rem, 9vw, 2.8rem);
     line-height: 1.18;
   }
 
-  .blog--nanjing:lang(zh) .blog__heading {
+  .blog--photo-story:lang(zh) .blog__heading {
     font-size: clamp(1.375rem, 6.9vw, 1.9rem);
     line-height: 1.2;
   }

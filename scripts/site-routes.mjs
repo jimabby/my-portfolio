@@ -4,6 +4,7 @@
 // sitemap and RSS generators, so those can never drift out of sync with each
 // other the way the hand-maintained public/sitemap.xml did.
 
+import parkHyattNingbo from '../src/i18n/posts/parkHyattNingbo.mjs';
 import ritzCarltonNanjing from '../src/i18n/posts/ritzCarltonNanjing.mjs';
 
 export const SITE_URL = 'https://jimkong-portfolio.vercel.app';
@@ -45,6 +46,16 @@ export const localizedPath = (lang, path = '/') => {
 // hand-placed files nobody resized: one was the 8256x5504 camera original at
 // 4.4 MB, under a <head> that declared it 1200x630.
 export const BLOG_POSTS = [
+  {
+    path: '/blog/park-hyatt-ningbo',
+    title: parkHyattNingbo.en.title,
+    description: parkHyattNingbo.en.excerpt,
+    translations: parkHyattNingbo,
+    image: '/og/park-hyatt-ningbo.jpg',
+    published: '2026-12-31',
+    source: 'src/assets/ningbo/room.webp',
+    category: 'Travel',
+  },
   {
     path: '/blog/ritz-carlton-nanjing',
     title: ritzCarltonNanjing.en.title,
